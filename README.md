@@ -19,7 +19,7 @@ This is my custom QMK firmware configuration for the holykeebs Corne (CRKBD) key
 - **Bitwise Function Keys** - Use left home row to input F1-F24 via binary combinations
 - **Gaming Layer** with chat mode for seamless gaming/typing transitions
 - **Mouse Layer** on the held ESC key
-- **OS-aware copy** (Cmd or Ctrl depending on the detected OS) and macOS screen capture keys
+- **OS-aware copy/paste** (Cmd or Ctrl depending on the detected OS) and macOS screen capture keys
 
 ### 🖥️ OLED Displays
 - Active layer icon, modifier status (GUI, Alt, Ctrl, Shift) and the base layout
@@ -83,7 +83,7 @@ so a fast roll never sends Enter by mistake.
 - Arrow keys, Home/End, Page Up/Down, Insert, word navigation (Alt+arrows)
 - Media controls (previous/play/next, volume, mute, brightness)
 - Print Screen, Scroll Lock, Pause
-- Copy (OS-aware) and the Paste key
+- Copy and paste (OS-aware: Cmd on macOS and iOS, Ctrl elsewhere)
 
 ### Layer 3: Numbers/Symbols (hold SPACE)
 - Number pad on the right side, 0 on the right thumb
@@ -222,9 +222,6 @@ keyboards/holykeebs/corne/keymaps/phaberest/
 ├── glcdfont.c      # Custom font (contains mac keys icons)
 └── keymap.svg, keymap_drawer.yaml, keymaps_corne.pdf  # Keymap docs
 ```
-
-`logo.c`, `animation.c` and `anim_config.c` are still included by `oled.c` but
-nothing draws them anymore.
 
 ---
 

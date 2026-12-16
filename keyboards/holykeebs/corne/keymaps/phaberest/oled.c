@@ -1,15 +1,6 @@
 #include "quantum.h"
 #include "progmem.h"
-#include "logo.c"
-#include "animation.c"
 #include "enums.h"
-
-extern uint8_t is_master;
-
-// Simple layout indicator function (unused but keeping interface)
-void show_layout_indicator(bool is_colemak) {
-    // Do nothing - we're displaying layout constantly now
-}
 
 // OMB logo for mouse layer
 static const char PROGMEM OMB_logo[] = {

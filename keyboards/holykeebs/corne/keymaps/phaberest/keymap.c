@@ -442,7 +442,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
         _______, XXXXXXX, KC_MPRV, KC_MPLY, KC_MNXT, KC_BRID,                      LALT(KC_LEFT), KC_LEFT, KC_DOWN,  KC_UP,  KC_RGHT, LALT(KC_RGHT),
     //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-        _______, XXXXXXX, XXXXXXX, OS_COPY, KC_PASTE, XXXXXXX,                      KC_INS, KC_HOME, KC_PGDN, KC_PGUP,  KC_END, _______,
+        _______, XXXXXXX, XXXXXXX, OS_COPY, OS_PASTE, XXXXXXX,                      KC_INS, KC_HOME, KC_PGDN, KC_PGUP,  KC_END, _______,
     //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
                                             _______, _______, _______,   _______, _______, _______
                                         //`--------------------------'  `--------------------------'
@@ -750,19 +750,6 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 // so releasing the thumb first no longer sends Enter.
 bool get_hold_on_other_key_press(uint16_t keycode, keyrecord_t *record) {
     return keycode == MT(MOD_LSFT, KC_ENT);
-}
-
-bool wpm_keycode_user(uint16_t keycode) {
-    if ((keycode >= QK_MOD_TAP && keycode <= QK_MOD_TAP_MAX) || (keycode >= QK_LAYER_TAP && keycode <= QK_LAYER_TAP_MAX) || (keycode >= QK_MODS && keycode <= QK_MODS_MAX)) {
-        keycode = keycode & 0xFF;
-    } else if (keycode > 0xFF) {
-        keycode = 0;
-    }
-    if (keycode >= KC_A && keycode <= KC_0) {
-        return true;
-    }
-
-    return false;
 }
 
 // Check mouse layer timeout regularly
