@@ -195,6 +195,7 @@ off. 🖱️*
 
 ### Caps Lock Toggle
 - Press both shift keys simultaneously to toggle Caps Lock
+- The Shift icon on the OLEDs stays lit while Caps Lock is on
 
 _I also enabled caps word when double tapping on left shift. 🙌🏼_
 

@@ -183,7 +183,7 @@ void render_mod_status_ctrl_shift(uint8_t modifiers) {
         oled_write_P(ctrl_off_2, false);
     }
 
-    if (modifiers & MOD_MASK_CTRL & MOD_MASK_SHIFT) {
+    if ((modifiers & MOD_MASK_CTRL) && (modifiers & MOD_MASK_SHIFT)) {
         oled_write_P(on_on_2, false);
     } else if (modifiers & MOD_MASK_CTRL) {
         oled_write_P(on_off_2, false);
@@ -215,8 +215,13 @@ bool oled_task_user(void) {
         render_layer_state();
 
         // Add modifier key status (will continue from where render_layer_state left off)
-        render_mod_status_gui_alt(get_mods() | get_oneshot_mods());
-        render_mod_status_ctrl_shift(get_mods() | get_oneshot_mods());
+        uint8_t mods = get_mods() | get_oneshot_mods();
+        // Caps lock keeps the shift icon lit
+        if (host_keyboard_led_state().caps_lock) {
+            mods |= MOD_BIT(KC_LSFT);
+        }
+        render_mod_status_gui_alt(mods);
+        render_mod_status_ctrl_shift(mods);
 
         // Show layout indicator raised up by 3 lines and centered (line 12, with 2 spaces)
         oled_set_cursor(0, 12);

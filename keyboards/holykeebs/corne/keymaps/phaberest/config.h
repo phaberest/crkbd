@@ -20,6 +20,7 @@
 
 #define SPLIT_MODS_ENABLE
 #define SPLIT_LAYER_STATE_ENABLE
+#define SPLIT_LED_STATE_ENABLE  // caps lock shown on both OLEDs
 #define OLED_DRIVER_ENABLE
 
 // Split communication optimizations - DEBUGGING MODE
