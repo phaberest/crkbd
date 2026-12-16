@@ -1,0 +1,31 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Build firmware
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -v "$PWD":/qmk_userspace -e QMK_USERSPACE=/qmk_userspace \
+            -w /qmk_userspace/qmk_firmware -e SKIP_GIT=yes \
+            ghcr.io/qmk/qmk_cli make holykeebs/corne:phaberest -j"$(nproc)"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          uf2="holykeebs_corne_phaberest-${GITHUB_REF_NAME}.uf2"
+          cp holykeebs_corne_phaberest.uf2 "$uf2"
+          gh release create "$GITHUB_REF_NAME" "$uf2" --generate-notes
