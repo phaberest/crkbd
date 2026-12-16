@@ -1,0 +1,5 @@
+[submodule "qmk_firmware"]
+	path = qmk_firmware
+	url = https://github.com/holykeebs/qmk_firmware.git
+	branch = hk-master
+	shallow = true

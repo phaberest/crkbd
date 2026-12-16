@@ -30,7 +30,11 @@ This is my custom QMK firmware configuration for the Corne (CRKBD) keyboard with
 This keymap lives in a [QMK External Userspace](https://docs.qmk.fm/newbs_external_userspace)
 forked from [holykeebs/qmk-userspace](https://github.com/holykeebs/qmk-userspace),
 and builds against [holykeebs/qmk_firmware](https://github.com/holykeebs/qmk_firmware)
-(`hk-master`), expected in `../qmk_firmware` next to this repo.
+(`hk-master`), included as the `qmk_firmware` submodule:
+
+```bash
+git submodule update --init --recursive --depth 1
+```
 
 ```bash
 # from the userspace root
@@ -40,7 +44,8 @@ and builds against [holykeebs/qmk_firmware](https://github.com/holykeebs/qmk_fir
 The build outputs `holykeebs_corne_phaberest.uf2` in the userspace root, ready
 for flashing. Set `QMK_FIRMWARE` to use a firmware checkout somewhere else.
 
-To update, pull `hk-master` in the firmware and merge `upstream/hk-master` here.
+To update, run `git submodule update --remote --depth 1 qmk_firmware` and merge
+[holykeebs/qmk-userspace](https://github.com/holykeebs/qmk-userspace) `hk-master`.
 
 ## 🎹 Layer Overview
 
