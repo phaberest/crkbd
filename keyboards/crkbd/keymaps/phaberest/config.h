@@ -8,6 +8,8 @@
 // Require a short idle period before allowing hold-tap to activate
 #define QUICK_TAP_TERM 120  // Prevent accidental holds during fast typing
 
+#define HOLD_ON_OTHER_KEY_PRESS_PER_KEY
+
 // Enable rapid switch from tap to hold, disables double tap hold auto-repeat.
 // #define TAPPING_FORCE_HOLD  // Disabled - can make typing feel less responsive
 
