@@ -1,6 +1,6 @@
 # Phaberest's Corne Keyboard Configuration
 
-This is my custom QMK firmware configuration for the Corne (CRKBD) keyboard with integrated trackpoint. This configuration features dual-layout support (QWERTY/Colemak-DH), extensive combos, OLED displays, and a unique bitwise function key input system.
+This is my custom QMK firmware configuration for the holykeebs Corne (CRKBD) keyboard with a trackpoint (temporarily disabled). This configuration features dual-layout support (QWERTY/Colemak-DH), extensive combos, OLED displays, and a unique bitwise function key input system.
 
 ![Keymap Layout](keyboards/holykeebs/corne/keymaps/phaberest/keymap.svg)
 
@@ -18,12 +18,13 @@ This is my custom QMK firmware configuration for the Corne (CRKBD) keyboard with
 - **Comprehensive Combos** for symbols, brackets, and special characters - mapped to equivalent key positions on both layouts
 - **Bitwise Function Keys** - Use left home row to input F1-F24 via binary combinations
 - **Gaming Layer** with chat mode for seamless gaming/typing transitions
-- **Mouse Layer** with auto-activation via trackpoint movement
+- **Mouse Layer** on the held ESC key
+- **OS-aware copy** (Cmd or Ctrl depending on the detected OS) and macOS screen capture keys
 
-### 🖥️ Hardware Integration
-- **OLED Displays** showing layer status, WPM, and custom animations
-- **Trackpoint** integration with auto mouse layer
-- **Split keyboard** optimizations for reliable communication
+### 🖥️ OLED Displays
+- Active layer icon, modifier status (GUI, Alt, Ctrl, Shift) and the base layout
+  letter: **Q** (QWERTY), **C** (Colemak-DH) or **G** (gaming)
+- My Oh My Bugs logo while the mouse layer is on
 
 ## 🔧 Building
 
@@ -62,6 +63,9 @@ To update, run `git submodule update --remote --depth 1 qmk_firmware` and merge
                   └─────┴─────┴─────┘     └─────┴─────┴─────┘
 ```
 
+`ENT/⇧` turns into Shift as soon as another key is pressed while it is held,
+so a fast roll never sends Enter by mistake.
+
 ### Layer 1: Colemak-DH Base  
 ```
 ┌─────┬─────┬─────┬─────┬─────┬─────┐     ┌─────┬─────┬─────┬─────┬─────┬─────┐
@@ -75,33 +79,37 @@ To update, run `git submodule update --remote --depth 1 qmk_firmware` and merge
                   └─────┴─────┴─────┘     └─────┴─────┴─────┘
 ```
 
-### Layer 2: Navigation/Media
-- Arrow keys, page navigation, word navigation
-- Media controls (play/pause, volume, brightness)
-- Copy/paste shortcuts
+### Layer 2: Navigation/Media (hold TAB)
+- Arrow keys, Home/End, Page Up/Down, Insert, word navigation (Alt+arrows)
+- Media controls (previous/play/next, volume, mute, brightness)
+- Print Screen, Scroll Lock, Pause
+- Copy (OS-aware) and the Paste key
 
-### Layer 3: Numbers/Symbols
-- Number pad on right side
-- Symbol keys on left side
-- Mathematical operators
+### Layer 3: Numbers/Symbols (hold SPACE)
+- Number pad on the right side, 0 on the right thumb
+- Math operators around it: `-` `+` `=` `*` `/`
+- Top left row: `%` `^` `€` `$` `=>`
 
-### Layer 4: Function Keys (Bitwise Input)
+### Layer 4: Function Keys (hold SPACE, then hold ENTER)
 - **Innovative bitwise input system**
 - Left home row keys act as binary bits: A(1) + S(2) + D(4) + F(8) + G(16)
 - Examples: A+D = 1+4 = 5 = F5, S+F = 2+8 = 10 = F10
 - Access to all F1-F24 function keys
+- QWERTY/Colemak-DH toggle (top right) and gaming layer toggle (bottom right)
+- macOS screen capture: desktop, area and screen recording (right index column)
 
 ### Layer 5: Gaming *(Work in Progress)*
-- Standard WASD layout
-- Optimized for gaming with direct access to common keys
+- QWERTY with Tab, Shift and Ctrl on the left column, Esc and Space on the
+  left thumb, Enter and Backspace on the right thumb
 - Chat mode for quick typing during games
+- Exit key in the bottom right corner
 
 *Note: This layer is still being refined. First, I probably need to find time to actually game! 🎮*
 
-### Layer 6: Mouse/Utilities
+### Layer 6: Mouse (hold ESC)
 - Mouse movement and scroll wheel
-- Mouse buttons
-- Keyboard reset and utilities
+- Mouse buttons on the right thumb
+- Soft reset (reboot) of the keyboard
 
 ## 🎯 Combo System
 
@@ -110,9 +118,9 @@ The keyboard features comprehensive combos that adapt to your current layout (QW
 ### Brackets & Parentheses
 | Combo | QWERTY Keys | Colemak Keys | Output |
 |-------|-------------|--------------|--------|
-| `()` | D+F | S+T | ( ) |
-| `[]` | E+R | F+P | [ ] |
-| `{}` | C+V | C+D | { } |
+| `()` | D+F, J+K | S+T, N+E | ( ) |
+| `[]` | E+R, U+I | F+P, L+U | [ ] |
+| `{}` | C+V, M+, | C+D, H+, | { } |
 | `<>` | W+E, I+O | W+F, U+Y | < > |
 
 ### Mathematical Operators
@@ -136,6 +144,8 @@ The keyboard features comprehensive combos that adapt to your current layout (QW
 | Percent | V+B | D+V | % |
 | Caret | N+M | K+H | ^ |
 | Ampersand | D+K | S+E | & |
+| Backslash | K+L | E+I | \ |
+| Pipe | L+; | I+O | \| |
 
 ### Emojis (macOS optimized)
 | Combo | QWERTY Keys | Colemak Keys | Output |
@@ -149,7 +159,7 @@ The keyboard features comprehensive combos that adapt to your current layout (QW
 ### Utility Combos
 | Combo | Keys | Action |
 |-------|------|--------|
-| Word Delete | 4+5 | Alt+Backspace |
+| Word Delete | 4+5 on the numbers layer, QWERTY only | Alt+Backspace |
 
 ## 🚀 Special Features
 
@@ -170,21 +180,21 @@ The most unique feature - use binary combinations on the left home row:
 
 ### Gaming Mode *(Work in Progress)*
 - **Gaming Layer**: Optimized WASD layout
-- **Chat Mode**: Seamlessly switch to typing mode during games
-- **Exit Combos**: Easy return to normal layout
+- **Chat Mode**: Seamlessly switch to typing mode during games, Enter takes
+  you back to the gaming layer
+- **Exit Key**: Easy return to normal layout
 
 *This feature is still being refined - need to find time to actually game first! 🎮*
 
-### Auto Mouse Layer
-- Automatically activates when trackpoint movement is detected
-- 1-second timeout returns to previous layer
-- Full mouse control with buttons and scroll wheel
+### Mouse Layer
+- Hold ESC (left home row) for mouse movement, scroll wheel and buttons
 
-*Note: My trackpoint is currently fucked up, so I'm relying on my trackpad or manually triggering the mouse layer via the ESC/Layer 6 key on the left side. The auto-activation feature works great when the hardware cooperates! 🖱️*
+*Note: My trackpoint is currently fucked up, so I temporarily disabled it: the
+firmware is built without any pointing device and the old auto mouse layer on trackpoint movement is
+off. 🖱️*
 
 ### Caps Lock Toggle
 - Press both shift keys simultaneously to toggle Caps Lock
-- Visual feedback on OLED display
 
 _I also enabled caps word when double tapping on left shift. 🙌🏼_
 
@@ -192,8 +202,8 @@ _I also enabled caps word when double tapping on left shift. 🙌🏼_
 
 ### Hardware Setup
 - **Master Side**: Right half (configured in config.h)
-- **Trackpoint**: Right side, integrated with auto mouse layer (when it worked, now temporarily disabled)
-- **OLED**: Both halves with custom animations and status indicators for layer and modifier keys
+- **Trackpoint**: Right side, temporarily disabled (no pointing device in the build)
+- **OLED**: Both halves, with status indicators for layer, modifier keys and base layout
 
 ### Build Environment
 - Uses Docker for consistent builds (especially since it wouldn't build on Apple Silicon)
@@ -204,12 +214,16 @@ _I also enabled caps word when double tapping on left shift. 🙌🏼_
 ```
 keyboards/holykeebs/corne/keymaps/phaberest/
 ├── keymap.c        # Main keymap logic and combos
+├── enums.h         # Layer names
 ├── config.h        # Hardware and feature configuration
 ├── rules.mk        # Build feature enables
-├── oled.c          # OLED display customizations (mainly my Oh My Bugs logo)
-├── logo.c, animation.c, anim_config.c  # OLED bitmaps
-└── glcdfont.c      # Custom font (contains mac keys icons)
+├── oled.c          # OLED display: layer, modifiers, layout and my Oh My Bugs logo
+├── glcdfont.c      # Custom font (contains mac keys icons)
+└── keymap.svg, keymap_drawer.yaml, keymaps_corne.pdf  # Keymap docs
 ```
+
+`logo.c`, `animation.c` and `anim_config.c` are still included by `oled.c` but
+nothing draws them anymore.
 
 ---
 
