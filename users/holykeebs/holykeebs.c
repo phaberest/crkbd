@@ -633,11 +633,11 @@ static void hk_invert_scroll_direction(bool side_peripheral) {
 
 void hk_process_mouse_report(const hk_pointer_state_t* pointer_state, report_mouse_t* mouse_report) {
     #ifdef ENABLE_DRIFT_DETECTION
-        #ifndef POINTING_DEVICE_CONFIGURATION_TRACKPOINT
+        #if !defined(HK_POINTING_DEVICE_LEFT_TRACKPOINT) && !defined(HK_POINTING_DEVICE_RIGHT_TRACKPOINT)
             #error "cannot use ENABLE_DRIFT_DETECTION without a trackpoint"
         #endif
 
-        drift_detection(&mouse_report);
+        drift_detection(mouse_report);
     #endif
 
     #ifdef ENABLE_PIMORONI_ADAPTIVE_MOTION

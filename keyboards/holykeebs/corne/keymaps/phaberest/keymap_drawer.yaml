@@ -40,10 +40,16 @@ layers:
     - [Alt, Esc, Space, Enter, Bksp, "Chat"]
 
   MOUSE:
-    - ["HK Save", null, null, null, "Ms Snipe", "Ms Scroll", null, null, null, null, null, null]
+    - ["HK Save", "AML on/off", "AML -50ms", "AML +50ms", "Ms Snipe", "Ms Scroll", null, null, null, null, null, null]
     - [{type: held}, null, null, null, null, null, null, "Ms ←", "Ms ↓", "Ms ↑", "Ms →", null]
     - ["Reset KB", null, null, null, null, null, null, "Wh →", "Wh ↓", "Wh ↑", "Wh ←", null]
     - [null, null, null, "Btn1", "Btn3", "Btn2"]
+
+  AUTOMOUSE:
+    - [null, null, null, null, null, null, null, null, null, null, null, null]
+    - [null, null, null, null, null, null, null, null, null, null, null, null]
+    - [null, null, null, null, null, null, null, null, null, null, null, null]
+    - [null, null, null, "Btn1", "Ms Scroll", "Btn2"]
 
 combos:
   # Parentheses

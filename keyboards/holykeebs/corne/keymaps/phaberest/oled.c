@@ -194,7 +194,7 @@ void render_mod_status_ctrl_shift(uint8_t modifiers) {
 oled_rotation_t oled_init_user(oled_rotation_t rotation) { return OLED_ROTATION_270; }
 
 bool oled_task_user(void) {
-    if (layer_state_is(_MOUSE)) {
+    if (layer_state_is(_MOUSE) || layer_state_is(_AUTOMOUSE)) {
         oled_clear();
         oled_set_cursor(0, 0);
         oled_write_raw_P(OMB_logo, sizeof(OMB_logo));

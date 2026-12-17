@@ -9,3 +9,6 @@ LTO_ENABLE = yes
 # Plain QMK OLED driver: the holykeebs OLED code is replaced by our oled.c.
 OLED = stock
 SRC += oled.c
+
+POINTING_DEVICE = trackpoint
+POINTING_DEVICE_POSITION = right

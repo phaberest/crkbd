@@ -1,6 +1,6 @@
 # Phaberest's Corne Keyboard Configuration
 
-This is my custom QMK firmware configuration for the holykeebs Corne (CRKBD) keyboard with a trackpoint (temporarily disabled). This configuration features dual-layout support (QWERTY/Colemak-DH), extensive combos, OLED displays, and a unique bitwise function key input system.
+This is my custom QMK firmware configuration for the holykeebs Corne (CRKBD) keyboard with a trackpoint. This configuration features dual-layout support (QWERTY/Colemak-DH), extensive combos, OLED displays, and a unique bitwise function key input system.
 
 ![Keymap Layout](keyboards/holykeebs/corne/keymaps/phaberest/keymap.svg)
 
@@ -109,7 +109,14 @@ so a fast roll never sends Enter by mistake.
 ### Layer 6: Mouse (hold ESC)
 - Mouse movement and scroll wheel
 - Mouse buttons on the right thumb
+- Trackpoint precision (hold), drag-scroll (hold), auto mouse layer
+  on/off and timeout, save trackpoint settings
 - Soft reset (reboot) of the keyboard
+
+### Layer 7: Auto mouse (trackpoint movement)
+- Turned on by moving the trackpoint, off after 600 ms or on any other key
+- Right thumb: left click, hold to scroll with the trackpoint, right click
+- Every other key is transparent, so typing is never swallowed
 
 ## 🎯 Combo System
 
@@ -189,9 +196,10 @@ The most unique feature - use binary combinations on the left home row:
 ### Mouse Layer
 - Hold ESC (left home row) for mouse movement, scroll wheel and buttons
 
-*Note: My trackpoint is currently fucked up, so I temporarily disabled it: the
-firmware is built without any pointing device and the old auto mouse layer on trackpoint movement is
-off. 🖱️*
+- Moving the trackpoint turns on the auto mouse layer: clicks and
+  drag-scroll on the right thumb, everything else types as usual
+- Trackpoint drift is filtered: sparse single counts are dropped until a
+  real push starts (tune `TP_DRIFT_*` in config.h) 🖱️
 
 ### Caps Lock Toggle
 - Press both shift keys simultaneously to toggle Caps Lock
@@ -203,7 +211,7 @@ _I also enabled caps word when double tapping on left shift. 🙌🏼_
 
 ### Hardware Setup
 - **Master Side**: Right half (configured in config.h)
-- **Trackpoint**: Right side, temporarily disabled (no pointing device in the build)
+- **Trackpoint**: Right side, PS/2, with drift filter and auto mouse layer
 - **OLED**: Both halves, with status indicators for layer, modifier keys and base layout
 
 ### Build Environment

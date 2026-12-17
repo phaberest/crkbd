@@ -1,30 +1,12 @@
 #include QMK_KEYBOARD_H
 #include "enums.h"
 #include "os_detection.h"
-
-// EEPROM user data structure for persistent settings
-typedef union {
-    uint32_t raw;
-    struct {
-        uint8_t default_layer :8;  // Store default layer (0=QWERTY, 1=COLEMAK)
-        uint8_t version      :8;   // Version for future compatibility
-        uint16_t reserved    :16;  // Reserved for future use
-    };
-} user_config_t;
-
-user_config_t user_config;
+#include "holykeebs.h"
 
 // OS detection state
 static bool isApple = false;
 
-// Tap dance state for ESC/TAB/FN layer
-
 #define XXXXXXX KC_NO
-
-// Manual auto mouse layer implementation
-static uint32_t mouse_timer = 0;
-static bool mouse_layer_active = false;
-#define MOUSE_LAYER_TIMEOUT 1000  // 1 second timeout
 
 // Caps lock toggle state tracking
 static bool left_shift_pressed = false;
@@ -359,48 +341,6 @@ bool combo_should_trigger(uint16_t combo_index, combo_t *combo, uint16_t keycode
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-// EEPROM USER DATA MANAGEMENT
-// ═══════════════════════════════════════════════════════════════════════════
-
-// Initialize user EEPROM data
-void eeconfig_init_user(void) {
-    user_config.raw = 0;
-    user_config.default_layer = _QWERTY;  // Default to QWERTY
-    user_config.version = EECONFIG_USER_DATA_VERSION;
-    eeconfig_update_user_datablock(&user_config, 0, sizeof(user_config));
-    default_layer_set(1UL << _QWERTY);
-}
-
-// Load user configuration from EEPROM
-void load_user_config(void) {
-    // Read user data from EEPROM datablock
-    eeconfig_read_user_datablock(&user_config, 0, sizeof(user_config));
-
-    // Check if we have valid data (version matches and datablock is valid)
-    if (!eeconfig_is_user_datablock_valid() || user_config.version != EECONFIG_USER_DATA_VERSION) {
-        // Invalid or uninitialized data, reset to defaults
-        eeconfig_init_user();
-        return;
-    }
-
-    // Restore the saved default layer
-    if (user_config.default_layer == _COLEMAK) {
-        default_layer_set(1UL << _COLEMAK);
-    } else {
-        default_layer_set(1UL << _QWERTY);
-    }
-}
-
-// Save current default layer to EEPROM
-void save_default_layer(void) {
-    uint8_t current_layer = get_highest_layer(default_layer_state);
-    if (current_layer != user_config.default_layer) {
-        user_config.default_layer = current_layer;
-        eeconfig_update_user_datablock(&user_config, 0, sizeof(user_config));
-    }
-}
-
-// ═══════════════════════════════════════════════════════════════════════════
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     // ═══════════════════════════════════════════════════════════════════════════
@@ -500,7 +440,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     // ═══════════════════════════════════════════════════════════════════════════
     [6] = LAYOUT_split_3x6_3(
     //,-----------------------------------------------------.                    ,-----------------------------------------------------.
-        XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                 XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+        HK_SAVE, HK_AML_T, HK_AML_DN, HK_AML_UP, HK_S_MODE, HK_D_MODE,            XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
     //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
         _______, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                      XXXXXXX, MS_LEFT, MS_DOWN, MS_UP, MS_RGHT, XXXXXXX,
     //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
@@ -509,9 +449,31 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                             _______, _______, _______,    MS_BTN1, MS_BTN3, MS_BTN2
                                         //`--------------------------'  `--------------------------'
     ),
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // LAYER 7: AUTO MOUSE (turned on by trackpoint movement)
+    // ═══════════════════════════════════════════════════════════════════════════
+    // Transparent so that any other key falls through to the base layer and
+    // turns the layer off. Hold the middle thumb to scroll with the trackpoint.
+    [7] = LAYOUT_split_3x6_3(
+    //,-----------------------------------------------------.                    ,-----------------------------------------------------.
+        _______, _______, _______, _______, _______, _______,                      _______, _______, _______, _______, _______, _______,
+    //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+        _______, _______, _______, _______, _______, _______,                      _______, _______, _______, _______, _______, _______,
+    //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+        _______, _______, _______, _______, _______, _______,                      _______, _______, _______, _______, _______, _______,
+    //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
+                                            _______, _______, _______,    MS_BTN1, HK_D_MODE, MS_BTN2
+                                        //`--------------------------'  `--------------------------'
+    ),
 };
 
-bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+// Keeps the auto mouse layer on while drag-scroll is held.
+bool is_mouse_record_user(uint16_t keycode, keyrecord_t *record) {
+    return keycode == HK_D_MODE;
+}
+
+bool process_record_keymap(uint16_t keycode, keyrecord_t *record) {
     // Handle Enter key in chat mode first - return to gaming
     // Only exit chat mode on regular Enter or when mod-tap is tapped (not held for shift)
     if (chat_mode_active && record->event.pressed) {
@@ -543,17 +505,9 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             return false;
         case TOGGLE_LAYOUT:
             if (record->event.pressed) {
-                // Check current default layer and toggle between QWERTY and COLEMAK
-                if (get_highest_layer(default_layer_state) == _QWERTY) {
-                    // Currently QWERTY, switch to COLEMAK
-                    default_layer_set(1UL << _COLEMAK);
-                } else {
-                    // Currently COLEMAK (or anything else), switch to QWERTY
-                    default_layer_set(1UL << _QWERTY);
-                }
-                // Save the new layer preference to EEPROM
-                save_default_layer();
-                // Note: combo_should_trigger will automatically handle the layout switch
+                // Saved in the core eeconfig: the user datablock is holykeebs'.
+                set_single_persistent_default_layer(
+                    get_highest_layer(default_layer_state) == _QWERTY ? _COLEMAK : _QWERTY);
             }
             return false;
         case SYM_EURO:
@@ -750,41 +704,6 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 // so releasing the thumb first no longer sends Enter.
 bool get_hold_on_other_key_press(uint16_t keycode, keyrecord_t *record) {
     return keycode == MT(MOD_LSFT, KC_ENT);
-}
-
-// Check mouse layer timeout regularly
-void matrix_scan_user(void) {
-    if (mouse_layer_active && timer_elapsed32(mouse_timer) > MOUSE_LAYER_TIMEOUT) {
-        layer_off(_MOUSE);
-        mouse_layer_active = false;
-    }
-}
-
-// Mouse handling function
-report_mouse_t pointing_device_task_user(report_mouse_t mouse_report) {
-    // Check if mouse movement is detected
-    if (mouse_report.x != 0 || mouse_report.y != 0) {
-        // Activate mouse layer and reset timer
-        if (!mouse_layer_active) {
-            layer_on(_MOUSE);
-            mouse_layer_active = true;
-        }
-        mouse_timer = timer_read32();
-    }
-
-    // Check if we should deactivate the mouse layer due to inactivity
-    if (mouse_layer_active && timer_elapsed32(mouse_timer) > MOUSE_LAYER_TIMEOUT) {
-        layer_off(_MOUSE);
-        mouse_layer_active = false;
-    }
-
-    return mouse_report;
-}
-
-// Initialize keyboard and load saved layer preference
-void keyboard_post_init_user(void) {
-    // Load saved layer preference from EEPROM
-    load_user_config();
 }
 
 // OS detection callback - update isApple when OS is detected

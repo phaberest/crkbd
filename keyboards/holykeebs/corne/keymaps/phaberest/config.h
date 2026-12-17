@@ -28,11 +28,16 @@
 #define SPLIT_CONNECTION_CHECK_TIMEOUT 1000  // Increase timeout for debugging
 // #define SPLIT_TRANSPORT_MIRROR  // Disable mirroring for debugging
 
-// Auto mouse layer configuration
-#define AUTO_MOUSE_DEFAULT_LAYER 6
-#define AUTO_MOUSE_TIME 1000
-#define AUTO_MOUSE_DELAY 100
-#define AUTO_MOUSE_THRESHOLD 1
+// Auto mouse layer (7): the threshold counts scaled motion, so ~3 raw counts.
+// The delay keeps it off for a while after any typed key.
+#define POINTING_DEVICE_AUTO_MOUSE_ENABLE
+#define AUTO_MOUSE_DEFAULT_LAYER 7
+#define AUTO_MOUSE_TIME 600
+#define AUTO_MOUSE_DELAY 250
+#define AUTO_MOUSE_THRESHOLD 10
+
+// Trackpoint drift filter (users/holykeebs/trackpoint.c).
+#define ENABLE_DRIFT_DETECTION
 
 // Combo configuration - Re-enabled with conservative settings for split debugging
 #define COMBO_TERM 40
