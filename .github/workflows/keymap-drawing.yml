@@ -1,0 +1,36 @@
+name: Keymap drawing
+
+on:
+  push:
+    branches: [userspace]
+    paths:
+      - 'keyboards/holykeebs/corne/keymaps/phaberest/keymap_drawer.yaml'
+      - '.github/scripts/draw*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: keymap-drawing
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      # branch tip, not the triggering sha: a queued run must see the
+      # drawings committed by the run before it
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Draw keymap
+        run: .github/scripts/draw-keymap.sh
+
+      - name: Commit drawing
+        working-directory: keyboards/holykeebs/corne/keymaps/phaberest
+        run: |
+          git diff --quiet -- keymap.svg keymaps_corne.pdf && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898283+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'docs: redraw the keymap svg and pdf' -- keymap.svg keymaps_corne.pdf
+          git push

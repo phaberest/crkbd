@@ -96,6 +96,8 @@ combos:
   - {p: [24, 35], k: 'Toggle Caps', l: ["QWERTY", "COLEMAK"], a: 'bottom', offset: 1.8, width: 50, height: 30}
 
 draw_config:
+  dark_mode: auto
+  combo_diagrams_scale: 3
   key_w: 60.0
   key_h: 56.0
   split_gap: 30.0

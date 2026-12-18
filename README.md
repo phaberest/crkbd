@@ -223,6 +223,10 @@ keyboards/holykeebs/corne/keymaps/phaberest/
 └── keymap.svg, keymap_drawer.yaml, keymaps_corne.pdf  # Keymap docs
 ```
 
+`keymap.svg` and `keymaps_corne.pdf` are generated from `keymap_drawer.yaml`
+(edited by hand, it does not read `keymap.c`): a GitHub Action redraws and
+commits them on push, `.github/scripts/draw-keymap.sh` does it locally (Docker).
+
 ---
 
 *This configuration is continuously evolved for optimal typing efficiency and comfort. The combination of layout flexibility, extensive combos, and innovative input methods makes this a truly personalized typing experience.*
