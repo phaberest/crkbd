@@ -62,7 +62,7 @@
   //#define OLED_TIMEOUT 30000  // Optional: turns off the OLED after 30 seconds of inactivity. Set to 0 to disable.
   #define OLED_BRIGHTNESS 120 // Optional: reduces brightness; default is 255
   #define OLED_SCROLL_TIMEOUT 0 // Disable OLED scrolling
-  #define OLED_UPDATE_INTERVAL 66 // Set refresh rate (default is 0)
+  #define OLED_UPDATE_INTERVAL 33 // ~30 fps; QMK split default is 50
 
   // Font configuration
   #define OLED_FONT_WIDTH 6
