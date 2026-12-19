@@ -353,6 +353,9 @@ enum combo_indices {
 
 // Conditional combo triggering based on current layout
 bool combo_should_trigger(uint16_t combo_index, combo_t *combo, uint16_t keycode, keyrecord_t *record) {
+    // Adjacent movement keys are pressed together in games
+    if (layer_state_is(_GAME)) return false;
+
     // Number keys are the same on both layouts
     if (combo_index == COMBO_WORD_DEL || combo_index == COMBO_DEL) return true;
 
