@@ -2,7 +2,7 @@ name: Keymap drawing
 
 on:
   push:
-    branches: [userspace]
+    branches: [main]
     paths:
       - 'keyboards/holykeebs/corne/keymaps/phaberest/keymap_drawer.yaml'
       - '.github/scripts/draw*'
