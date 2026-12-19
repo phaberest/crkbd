@@ -1,32 +1,45 @@
 # Phaberest's Corne Keyboard Configuration
 
-This is my custom QMK firmware configuration for the holykeebs Corne (CRKBD) keyboard with a trackpoint (temporarily disabled). This configuration features dual-layout support (QWERTY/Colemak-DH), extensive combos, OLED displays, and a unique bitwise function key input system.
+Welcome to the brain of my holykeebs Corne (CRKBD), running on QMK. QWERTY and Colemak-DH share one roof and get along, combos cover pretty much every symbol, the OLEDs keep an eye on what I'm doing, and the F-keys are typed in binary (yes, on purpose). There's a trackpoint too, but it's on an extended nap for now.
 
 ![Keymap Layout](keyboards/holykeebs/corne/keymaps/phaberest/keymap.svg)
 
-📖 **[View complete keymap documentation →](keyboards/holykeebs/corne/keymaps/phaberest/keymaps_corne.pdf)**
+The full keymap, every layer included, is in the
+**[keymap PDF](keyboards/holykeebs/corne/keymaps/phaberest/keymaps_corne.pdf)**.
 
-## ✨ Features
+## Who it's built for
 
-### 🎯 Dual Layout Support
-- **QWERTY** (Layer 0) - Traditional layout
-- **Colemak-DH** (Layer 1) - Optimized for finger rolling and hand alternation
-- Persistent layout switching with EEPROM storage
-- Layout-aware combo system
+Me, mostly. I'm a developer, so the keyboard spends its days on code: brackets,
+operators and symbols live on combos and on the numbers layer, never more than
+a chord away. I work mainly on macOS and sometimes on Linux, always inside a
+tiling window manager that uses Alt as its mod key, which is why Alt sits right
+under the left thumb. Copy and paste follow the OS on their own, so switching
+machine doesn't mean relearning shortcuts.
 
-### ⚡ Advanced Input Methods
-- **Comprehensive Combos** for symbols, brackets, and special characters - mapped to equivalent key positions on both layouts
-- **Bitwise Function Keys** - Use left home row to input F1-F24 via binary combinations
-- **Gaming Layer** with chat mode for seamless gaming/typing transitions
-- **Mouse Layer** on the held ESC key
-- **OS-aware copy/paste** (Cmd or Ctrl depending on the detected OS) and macOS screen capture keys
+Gaming is a side quest: a bit of Minecraft and not much else. The gaming layer
+is built for that kind of relaxed play, with WASD, a short hotbar and a quick
+way to type in chat, not for 300 APM.
 
-### 🖥️ OLED Displays
-- Active layer icon, modifier status (GUI, Alt, Ctrl, Shift) and the base layout
-  letter: **Q** (QWERTY), **C** (Colemak-DH) or **G** (gaming)
-- My Oh My Bugs logo while the mouse layer is on
+## What's inside
 
-## 🔧 Building
+**Two layouts, one set of habits.** QWERTY (layer 0) and Colemak-DH (layer 1),
+switchable from the function layer and remembered across reboots (EEPROM).
+Every combo sits on the same physical keys in both layouts, so the finger
+moves stay the same whichever one is on.
+
+**Fancy ways to press keys.**
+- Combos for symbols, brackets and special characters (a lot of them)
+- F1-F24 typed in binary on the left home row
+- A gaming layer with a chat mode, so typing mid-game doesn't mean leaving it
+- A mouse layer on the held ESC key
+- OS-aware copy and paste (Cmd or Ctrl, depending on the detected OS) and the
+  macOS screen capture keys
+
+**OLEDs.** They show the active layer, the modifiers being held (GUI, Alt,
+Ctrl, Shift) and the base layout letter: **Q** (QWERTY), **C** (Colemak-DH) or
+**G** (gaming). The My Oh My Bugs logo shows up while the mouse layer is on.
+
+## Building
 
 This keymap lives in a [QMK External Userspace](https://docs.qmk.fm/newbs_external_userspace)
 forked from [holykeebs/qmk-userspace](https://github.com/holykeebs/qmk-userspace),
@@ -42,13 +55,15 @@ git submodule update --init --recursive --depth 1
 ./build.sh
 ```
 
-The build outputs `holykeebs_corne_phaberest.uf2` in the repo root, ready
-for flashing. Set `QMK_FIRMWARE` to use a firmware checkout somewhere else.
+`build.sh` compiles inside QMK's Docker image (`util/docker_build.sh`), so the
+only thing you need installed is Docker. The build outputs
+`holykeebs_corne_phaberest.uf2` in the repo root, ready for flashing. Set
+`QMK_FIRMWARE` to use a firmware checkout somewhere else.
 
 To update, run `git submodule update --remote --depth 1 qmk_firmware` and merge
 [holykeebs/qmk-userspace](https://github.com/holykeebs/qmk-userspace) `hk-master`.
 
-## 🎹 Layer Overview
+## Layers
 
 ### Layer 0: QWERTY Base
 ```
@@ -66,7 +81,7 @@ To update, run `git submodule update --remote --depth 1 qmk_firmware` and merge
 `ENT/⇧` turns into Shift as soon as another key is pressed while it is held,
 so a fast roll never sends Enter by mistake.
 
-### Layer 1: Colemak-DH Base  
+### Layer 1: Colemak-DH Base
 ```
 ┌─────┬─────┬─────┬─────┬─────┬─────┐     ┌─────┬─────┬─────┬─────┬─────┬─────┐
 │ GRV │  Q  │  W  │  F  │  P  │  B  │     │  J  │  L  │  U  │  Y  │ ; : │BSPC │
@@ -91,10 +106,8 @@ so a fast roll never sends Enter by mistake.
 - Top left row: `%` `^` `€` `$` `=>`
 
 ### Layer 4: Function Keys (hold SPACE, then hold ENTER)
-- **Innovative bitwise input system**
-- Left home row keys act as binary bits: A(1) + S(2) + D(4) + F(8) + G(16)
-- Examples: A+D = 1+4 = 5 = F5, S+F = 2+8 = 10 = F10
-- Access to all F1-F24 function keys
+- F1-F24 in binary on the left home row (see
+  [Bitwise function keys](#bitwise-function-keys))
 - QWERTY/Colemak-DH toggle (top right) and gaming layer toggle (bottom right)
 - macOS screen capture: desktop, area and screen recording (right index column)
 
@@ -109,9 +122,10 @@ so a fast roll never sends Enter by mistake.
 - Mouse buttons on the right thumb
 - Soft reset (reboot) of the keyboard
 
-## 🎯 Combo System
+## Combos
 
-The keyboard features comprehensive combos that adapt to your current layout (QWERTY/Colemak-DH). Each combo is mapped to equivalent key positions on both layouts, so you learn one set of finger movements that work regardless of your active layout:
+Learn the finger moves once and they work on both layouts: your muscle memory
+doesn't care which one is on. The tables list the keys for both.
 
 ### Brackets & Parentheses
 | Combo | QWERTY Keys | Colemak Keys | Output |
@@ -145,14 +159,15 @@ The keyboard features comprehensive combos that adapt to your current layout (QW
 | Backslash | K+L | E+I | \ |
 | Pipe | L+; | I+O | \| |
 
-### Emojis (macOS optimized)
+### Emojis
 | Combo | QWERTY Keys | Colemak Keys | Output |
 |-------|-------------|--------------|--------|
 | Hands | T+Y | B+J | 🙌🏼 |
 | Laugh | G+H | G+M | 😂 |
 | Heart | B+N | V+K | ❤️ |
 
-*Note: Emoji combos use macOS emoji picker (Cmd+Ctrl+Space) and may need adjustment for other operating systems.*
+These go through the macOS emoji picker (Cmd+Ctrl+Space), so on other systems
+they'll need some tweaking.
 
 ### Utility Combos
 | Combo | Keys | Action |
@@ -160,55 +175,60 @@ The keyboard features comprehensive combos that adapt to your current layout (QW
 | Word Delete | 4+5 on the numbers layer | Alt+Backspace |
 | Forward Delete | 5+6 on the numbers layer | Delete |
 
-## 🚀 Special Features
+## The fun bits
 
-> **macOS Optimized**: Some features like emoji input and certain key combinations are specifically optimized for macOS. Adjustments may be needed for Windows or Linux.
+macOS is home, so a few things (the emoji combos, the screen capture keys)
+assume it. Linux gets everything else.
 
-### Layout Switching
-- **Toggle Layout**: Access via Function layer to switch between QWERTY and Colemak-DH
-- **Persistent Storage**: Your layout preference is saved to EEPROM
-- **Smart Combos**: Combos automatically map to equivalent key positions on your active layout
+### Layout switching
+The toggle is on the function layer, the choice survives a reboot, and the
+combos follow the active layout on their own.
 
-### Bitwise Function Keys
-The most unique feature - use binary combinations on the left home row:
-- A = 1, S = 2, D = 4, F = 8, G = 16
-- Hold combinations to generate F-keys: A+D = F5, S+F = F10, etc.
-- Access all F1-F24 keys with simple finger combinations
+### Bitwise function keys
+Need F13? That's A+F+... wait, let me do the math. Each key on the left home
+row is a bit: A = 1, S = 2, D = 4, F = 8, G = 16. Hold the ones that add up to
+the F-key you want: A+D = F5, S+F = F10. Five fingers, five bits, 24 F-keys.
+Nerdy? Absolutely.
 
-*Idea brutally copied from [this excellent article](https://leanrada.com/notes/developing-bitwise-input-method/) - full credit to the original author!*
+*Idea brutally copied from [this excellent article](https://leanrada.com/notes/developing-bitwise-input-method/), full credit to the original author!*
 
-### Gaming Mode
-- **Gaming Layer**: WASD and game keys on the left, numpad and clicks on the right
-- **Chat Mode** (hold): switches to the base layer so you can type; open the game's
-  chat yourself (e.g. `T`). A tap of Enter sends you back to gaming, but Esc
-  doesn't, so press Enter after cancelling
-- **Exit Key** (hold): Easy return to normal layout
+### Gaming mode
+WASD and game keys on the left, numpad and clicks on the right. Hold the chat
+key and you're back on the base layer to type; open the game's chat yourself
+(`T` in Minecraft). A tap of Enter sends you back to gaming, Esc doesn't, so
+press Enter after cancelling. The exit key is hold-only too, so a panicked
+graze mid-fight doesn't drop you back into Colemak.
 
-### Mouse Layer
-- Hold ESC (left home row) for mouse movement, scroll wheel and buttons
+### Mouse layer
+Hold ESC (left home row) for mouse movement, scroll wheel and buttons.
 
-*Note: My trackpoint is currently fucked up, so I temporarily disabled it: the
-firmware is built without any pointing device and the old auto mouse layer on trackpoint movement is
-off. 🖱️*
+*My trackpoint is currently fucked up, so I temporarily disabled it: the
+firmware is built without any pointing device, and the old auto mouse layer on
+trackpoint movement is off.*
 
-### Caps Lock Toggle
-- Press both shift keys simultaneously to toggle Caps Lock
-- The Shift icon on the OLEDs stays lit while Caps Lock is on
+### Caps Lock
+Press both Shift keys together to toggle Caps Lock; the Shift icon on the OLEDs
+stays lit while it's on. A double tap on left Shift turns on Caps Word instead.
 
-_I also enabled caps word when double tapping on left shift. 🙌🏼_
+## Configuration
 
-## 🔧 Configuration
+### Hardware
 
-### Hardware Setup
-- **Master Side**: Right half (configured in config.h)
-- **Trackpoint**: Right side, temporarily disabled (no pointing device in the build)
-- **OLED**: Both halves, with status indicators for layer, modifier keys and base layout
+![My Corne on the desk](images/phaberest_corne.webp)
 
-### Build Environment
-- Uses Docker for consistent builds (especially since it wouldn't build on Apple Silicon)
+The real thing, with a Magic Trackpad in between to make up for the
+trackpoint's nap (it's the red dot on the right half).
+
+- **Master side**: right half (set in config.h)
+- **Trackpoint**: right side, temporarily disabled (no pointing device in the build)
+- **OLED**: both halves, showing layer, modifiers and base layout
+
+### Build environment
+- Builds in Docker through `build.sh`, which also gets around the native
+  toolchain not building on Apple Silicon
 - Built as `holykeebs/corne` (holykeebs copy of CRKBD rev1, RP2040)
 
-## 📁 File Structure
+## File structure
 
 ```
 keyboards/holykeebs/corne/keymaps/phaberest/
@@ -229,4 +249,4 @@ key or combo changes in `keymap.c` committed without the yaml.
 
 ---
 
-*This configuration is continuously evolved for optimal typing efficiency and comfort. The combination of layout flexibility, extensive combos, and innovative input methods makes this a truly personalized typing experience.*
+*Forever a work in progress: every time I think it's done, my pinky files a complaint.*
