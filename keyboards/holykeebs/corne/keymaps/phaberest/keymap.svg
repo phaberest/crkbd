@@ -987,6 +987,12 @@ path.combo { stroke: #7f7f7f; }
 <tspan x="616" dy="-0.6em">Delete</tspan><tspan x="616" dy="1.2em">Word</tspan>
 </text>
 </g>
+<g class="combo combopos-1">
+<path d="M672,148 h-22 a6.0,6.0 0 0 1 -6.0,-6.0 v-39" class="combo"/>
+<path d="M672,148 h22 a6.0,6.0 0 0 0 6.0,-6.0 v-32" class="combo"/>
+<rect rx="6" ry="6" x="647" y="133" width="50" height="30" class="combo"/>
+<text x="672" y="148" class="combo tap">Delete</text>
+</g>
 </g>
 </g>
 <g transform="translate(30, 1385)" class="layer-FUN">

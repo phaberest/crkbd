@@ -102,6 +102,7 @@ const uint16_t PROGMEM combo_underscore[] = {KC_R, KC_T, COMBO_END}; // Undersco
 
 // Special functions
 const uint16_t PROGMEM combo_word_del[] = {KC_4, KC_5, COMBO_END}; // Word delete (Alt+Backspace)
+const uint16_t PROGMEM combo_del[] = {KC_5, KC_6, COMBO_END}; // Forward delete
 
 // Emoji combos
 const uint16_t PROGMEM combo_emoji_hands[] = {KC_T, KC_Y, COMBO_END}; // Raising hands emoji 🙌🏼
@@ -272,6 +273,9 @@ combo_t key_combos[] = {
     COMBO(combo_caret_colemak, LSFT(KC_6)),             // Caret symbol ^ (Colemak)
     COMBO(combo_backslash_colemak, KC_BSLS),            // Backslash (Colemak)
     COMBO(combo_pipe_colemak, LSFT(KC_BSLS)),           // Pipe | (Colemak)
+
+    // Layout-independent, after both ranges
+    COMBO(combo_del, KC_DEL),                           // Forward delete
 };
 
 uint16_t COMBO_LEN = ARRAY_SIZE(key_combos);
@@ -337,6 +341,8 @@ enum combo_indices {
     COMBO_BACKSLASH_COLEMAK,
     COMBO_PIPE_COLEMAK,
 
+    COMBO_DEL,
+
     COMBO_COUNT
 };
 
@@ -348,7 +354,7 @@ enum combo_indices {
 // Conditional combo triggering based on current layout
 bool combo_should_trigger(uint16_t combo_index, combo_t *combo, uint16_t keycode, keyrecord_t *record) {
     // Number keys are the same on both layouts
-    if (combo_index == COMBO_WORD_DEL) return true;
+    if (combo_index == COMBO_WORD_DEL || combo_index == COMBO_DEL) return true;
 
     bool is_colemak = (get_highest_layer(default_layer_state) == _COLEMAK);
 
