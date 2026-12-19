@@ -73,8 +73,7 @@ enum custom_keycodes {
 #define EXIT_GAMING LT(0, KC_F23)
 #define CHAT_MODE   LT(0, KC_F24)
 
-// QMK Native Combo Definitions
-// Define combo key sequences for QWERTY layout
+// QWERTY keys: Colemak reads them by position, see combo_ref_from_layer
 
 // Parentheses combos
 const uint16_t PROGMEM combo_lparen[] = {KC_D, KC_F, COMBO_END}; // Left parenthesis (
@@ -122,35 +121,6 @@ const uint16_t PROGMEM combo_percent[] = {KC_V, KC_B, COMBO_END}; // Percent sym
 const uint16_t PROGMEM combo_caret[] = {KC_N, KC_M, COMBO_END}; // Caret symbol ^
 const uint16_t PROGMEM combo_backslash[] = {KC_K, KC_L, COMBO_END}; // Backslash
 const uint16_t PROGMEM combo_pipe[] = {KC_L, KC_SCLN, COMBO_END}; // Pipe |
-
-// Colemak-DH layout combos (same positions, different keys)
-const uint16_t PROGMEM combo_lparen_colemak[] = {KC_S, KC_T, COMBO_END}; // Left parenthesis ( (Colemak)
-const uint16_t PROGMEM combo_rparen_colemak[] = {KC_N, KC_E, COMBO_END}; // Right parenthesis ) (Colemak)
-const uint16_t PROGMEM combo_lbracket_colemak[] = {KC_F, KC_P, COMBO_END}; // Left bracket [ (Colemak)
-const uint16_t PROGMEM combo_rbracket_colemak[] = {KC_L, KC_U, COMBO_END}; // Right bracket ] (Colemak)
-const uint16_t PROGMEM combo_lbrace_colemak[] = {KC_C, KC_D, COMBO_END}; // Left brace { (Colemak)
-const uint16_t PROGMEM combo_rbrace_colemak[] = {KC_H, KC_COMM, COMBO_END}; // Right brace } (Colemak)
-const uint16_t PROGMEM combo_less_colemak[] = {KC_W, KC_F, COMBO_END}; // Less than < (Colemak)
-const uint16_t PROGMEM combo_greater_colemak[] = {KC_U, KC_Y, COMBO_END}; // Greater than > (Colemak)
-const uint16_t PROGMEM combo_tilde_colemak[] = {KC_A, KC_R, COMBO_END}; // Tilde ~ (Colemak)
-const uint16_t PROGMEM combo_grave_colemak[] = {KC_R, KC_S, COMBO_END}; // Grave ` (Colemak)
-const uint16_t PROGMEM combo_plus_colemak[] = {KC_P, KC_L, COMBO_END}; // Plus + (Colemak)
-const uint16_t PROGMEM combo_minus_colemak[] = {KC_D, KC_H, COMBO_END}; // Minus - (Colemak)
-const uint16_t PROGMEM combo_equal_colemak[] = {KC_T, KC_N, COMBO_END}; // Equal = (Colemak)
-const uint16_t PROGMEM combo_asterisk_colemak[] = {KC_F, KC_U, COMBO_END}; // Asterisk * (Colemak)
-const uint16_t PROGMEM combo_underscore_colemak[] = {KC_P, KC_B, COMBO_END}; // Underscore _ (Colemak) - R+T equivalent
-const uint16_t PROGMEM combo_emoji_hands_colemak[] = {KC_B, KC_J, COMBO_END}; // Raising hands emoji 🙌🏼 (Colemak)
-const uint16_t PROGMEM combo_emoji_laugh_colemak[] = {KC_G, KC_M, COMBO_END}; // Laughing emoji 😂 (Colemak)
-const uint16_t PROGMEM combo_emoji_heart_colemak[] = {KC_V, KC_K, COMBO_END}; // Heart emoji ❤️ (Colemak) - B+N equivalent
-const uint16_t PROGMEM combo_exclamation_colemak[] = {KC_J, KC_L, COMBO_END}; // Exclamation mark ! (Colemak)
-const uint16_t PROGMEM combo_ampersand_colemak[] = {KC_S, KC_E, COMBO_END}; // Ampersand & (Colemak)
-const uint16_t PROGMEM combo_dollar_colemak[] = {KC_R, KC_I, COMBO_END}; // Dollar sign $ (Colemak)
-const uint16_t PROGMEM combo_hash_colemak[] = {KC_T, KC_G, COMBO_END}; // Hash symbol # (Colemak)
-const uint16_t PROGMEM combo_at_colemak[] = {KC_M, KC_N, COMBO_END}; // At symbol @ (Colemak)
-const uint16_t PROGMEM combo_percent_colemak[] = {KC_D, KC_V, COMBO_END}; // Percent symbol % (Colemak)
-const uint16_t PROGMEM combo_caret_colemak[] = {KC_K, KC_H, COMBO_END}; // Caret symbol ^ (Colemak)
-const uint16_t PROGMEM combo_backslash_colemak[] = {KC_E, KC_I, COMBO_END}; // Backslash (Colemak)
-const uint16_t PROGMEM combo_pipe_colemak[] = {KC_I, KC_O, COMBO_END}; // Pipe | (Colemak)
 
 // ═══════════════════════════════════════════════════════════════════════════
 // BITWISE FUNCTION KEY INPUT IMPLEMENTATION
@@ -218,7 +188,6 @@ bool process_bitwise_f(uint16_t keycode, keyrecord_t *record) {
 
 // Define the combo arrays for QMK native combo system
 combo_t key_combos[] = {
-    // QWERTY layout combos
     COMBO(combo_lparen, LSFT(KC_9)),           // Left parenthesis (
     COMBO(combo_rparen, LSFT(KC_0)),           // Right parenthesis )
     COMBO(combo_lbracket, KC_LBRC),             // Left bracket [
@@ -247,130 +216,18 @@ combo_t key_combos[] = {
     COMBO(combo_caret, LSFT(KC_6)),             // Caret symbol ^
     COMBO(combo_backslash, KC_BSLS),            // Backslash
     COMBO(combo_pipe, LSFT(KC_BSLS)),           // Pipe |
-
-    // Colemak-DH layout combos (same outputs, different key combinations)
-    COMBO(combo_lparen_colemak, LSFT(KC_9)),           // Left parenthesis ( (Colemak)
-    COMBO(combo_rparen_colemak, LSFT(KC_0)),           // Right parenthesis ) (Colemak)
-    COMBO(combo_lbracket_colemak, KC_LBRC),             // Left bracket [ (Colemak)
-    COMBO(combo_rbracket_colemak, KC_RBRC),             // Right bracket ] (Colemak)
-    COMBO(combo_lbrace_colemak, LSFT(KC_LBRC)),         // Left brace { (Colemak)
-    COMBO(combo_rbrace_colemak, LSFT(KC_RBRC)),         // Right brace } (Colemak)
-    COMBO(combo_less_colemak, LSFT(KC_COMM)),           // Less than < (Colemak)
-    COMBO(combo_greater_colemak, LSFT(KC_DOT)),         // Greater than > (Colemak)
-    COMBO(combo_tilde_colemak, LSFT(KC_GRV)),           // Tilde ~ (Colemak)
-    COMBO(combo_grave_colemak, KC_GRV),                 // Grave ` (Colemak)
-    COMBO(combo_plus_colemak, LSFT(KC_EQL)),            // Plus + (Colemak)
-    COMBO(combo_minus_colemak, KC_MINS),                // Minus - (Colemak)
-    COMBO(combo_equal_colemak, KC_EQL),                 // Equal = (Colemak)
-    COMBO(combo_asterisk_colemak, LSFT(KC_8)),          // Asterisk * (Colemak)
-    COMBO(combo_underscore_colemak, LSFT(KC_MINS)),     // Underscore _ (Colemak)
-    COMBO(combo_emoji_hands_colemak, EMOJI_HANDS),      // Raising hands emoji 🙌🏼 (Colemak)
-    COMBO(combo_emoji_laugh_colemak, EMOJI_LAUGH),      // Laughing emoji 😂 (Colemak)
-    COMBO(combo_emoji_heart_colemak, EMOJI_HEART),      // Heart emoji ❤️ (Colemak)
-    COMBO(combo_exclamation_colemak, LSFT(KC_1)),       // Exclamation mark ! (Colemak)
-    COMBO(combo_ampersand_colemak, LSFT(KC_7)),         // Ampersand & (Colemak)
-    COMBO(combo_dollar_colemak, LSFT(KC_4)),            // Dollar sign $ (Colemak)
-    COMBO(combo_hash_colemak, LSFT(KC_3)),              // Hash symbol # (Colemak)
-    COMBO(combo_at_colemak, LSFT(KC_2)),                // At symbol @ (Colemak)
-    COMBO(combo_percent_colemak, LSFT(KC_5)),           // Percent symbol % (Colemak)
-    COMBO(combo_caret_colemak, LSFT(KC_6)),             // Caret symbol ^ (Colemak)
-    COMBO(combo_backslash_colemak, KC_BSLS),            // Backslash (Colemak)
-    COMBO(combo_pipe_colemak, LSFT(KC_BSLS)),           // Pipe | (Colemak)
-
-    // Layout-independent, after both ranges
-    COMBO(combo_del, KC_DEL),                           // Forward delete
+    COMBO(combo_del, KC_DEL),                   // Forward delete
 };
 
 uint16_t COMBO_LEN = ARRAY_SIZE(key_combos);
 
-// Combo indices for layout switching
-enum combo_indices {
-    // QWERTY layout combo indices (0-25)
-    COMBO_LPAREN = 0,
-    COMBO_RPAREN,
-    COMBO_LBRACKET,
-    COMBO_RBRACKET,
-    COMBO_LBRACE,
-    COMBO_RBRACE,
-    COMBO_LESS,
-    COMBO_GREATER,
-    COMBO_TILDE,
-    COMBO_GRAVE,
-    COMBO_PLUS,
-    COMBO_MINUS,
-    COMBO_EQUAL,
-    COMBO_ASTERISK,
-    COMBO_UNDERSCORE,
-    COMBO_WORD_DEL,
-    COMBO_EMOJI_HANDS,
-    COMBO_EMOJI_LAUGH,
-    COMBO_EMOJI_HEART,
-    COMBO_EXCLAMATION,
-    COMBO_AMPERSAND,
-    COMBO_DOLLAR,
-    COMBO_HASH,
-    COMBO_AT,
-    COMBO_PERCENT,
-    COMBO_CARET,
-    COMBO_BACKSLASH,
-    COMBO_PIPE,
+uint8_t combo_ref_from_layer(uint8_t layer) {
+    return layer == _COLEMAK ? _QWERTY : layer;
+}
 
-    // Colemak layout combo indices (28-55)
-    COMBO_LPAREN_COLEMAK,
-    COMBO_RPAREN_COLEMAK,
-    COMBO_LBRACKET_COLEMAK,
-    COMBO_RBRACKET_COLEMAK,
-    COMBO_LBRACE_COLEMAK,
-    COMBO_RBRACE_COLEMAK,
-    COMBO_LESS_COLEMAK,
-    COMBO_GREATER_COLEMAK,
-    COMBO_TILDE_COLEMAK,
-    COMBO_GRAVE_COLEMAK,
-    COMBO_PLUS_COLEMAK,
-    COMBO_MINUS_COLEMAK,
-    COMBO_EQUAL_COLEMAK,
-    COMBO_ASTERISK_COLEMAK,
-    COMBO_UNDERSCORE_COLEMAK,
-    COMBO_EMOJI_HANDS_COLEMAK,
-    COMBO_EMOJI_LAUGH_COLEMAK,
-    COMBO_EMOJI_HEART_COLEMAK,
-    COMBO_EXCLAMATION_COLEMAK,
-    COMBO_AMPERSAND_COLEMAK,
-    COMBO_DOLLAR_COLEMAK,
-    COMBO_HASH_COLEMAK,
-    COMBO_AT_COLEMAK,
-    COMBO_PERCENT_COLEMAK,
-    COMBO_CARET_COLEMAK,
-    COMBO_BACKSLASH_COLEMAK,
-    COMBO_PIPE_COLEMAK,
-
-    COMBO_DEL,
-
-    COMBO_COUNT
-};
-
-#define QWERTY_COMBO_START 0
-#define QWERTY_COMBO_END 27
-#define COLEMAK_COMBO_START 28
-#define COLEMAK_COMBO_END 55
-
-// Conditional combo triggering based on current layout
 bool combo_should_trigger(uint16_t combo_index, combo_t *combo, uint16_t keycode, keyrecord_t *record) {
     // Adjacent movement keys are pressed together in games
-    if (layer_state_is(_GAME)) return false;
-
-    // Number keys are the same on both layouts
-    if (combo_index == COMBO_WORD_DEL || combo_index == COMBO_DEL) return true;
-
-    bool is_colemak = (get_highest_layer(default_layer_state) == _COLEMAK);
-
-    if (is_colemak) {
-        // In Colemak mode, only allow Colemak combos
-        return (combo_index >= COLEMAK_COMBO_START && combo_index <= COLEMAK_COMBO_END);
-    } else {
-        // In QWERTY mode, only allow QWERTY combos
-        return (combo_index >= QWERTY_COMBO_START && combo_index <= QWERTY_COMBO_END);
-    }
+    return !layer_state_is(_GAME);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
