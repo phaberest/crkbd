@@ -98,13 +98,10 @@ so a fast roll never sends Enter by mistake.
 - QWERTY/Colemak-DH toggle (top right) and gaming layer toggle (bottom right)
 - macOS screen capture: desktop, area and screen recording (right index column)
 
-### Layer 5: Gaming *(Work in Progress)*
-- QWERTY with Tab, Shift and Ctrl on the left column, Esc and Space on the
-  left thumb, Enter and Backspace on the right thumb
-- Chat mode for quick typing during games
-- Exit key in the bottom right corner
-
-*Note: This layer is still being refined. First, I probably need to find time to actually game! 🎮*
+### Layer 5: Gaming
+- Left hand: WASD shifted one column in, hotbar 1-3, F1-F4, Esc, Tab and modifiers
+- Right hand: numpad, mouse clicks on the thumbs, chat and exit on the outer column
+- No combos while it is on
 
 ### Layer 6: Mouse (hold ESC)
 - Mouse movement and scroll wheel
@@ -178,13 +175,11 @@ The most unique feature - use binary combinations on the left home row:
 
 *Idea brutally copied from [this excellent article](https://leanrada.com/notes/developing-bitwise-input-method/) - full credit to the original author!*
 
-### Gaming Mode *(Work in Progress)*
-- **Gaming Layer**: Optimized WASD layout
+### Gaming Mode
+- **Gaming Layer**: WASD and game keys on the left, numpad and clicks on the right
 - **Chat Mode**: Seamlessly switch to typing mode during games, Enter takes
   you back to the gaming layer
 - **Exit Key**: Easy return to normal layout
-
-*This feature is still being refined - need to find time to actually game first! 🎮*
 
 ### Mouse Layer
 - Hold ESC (left home row) for mouse movement, scroll wheel and buttons
