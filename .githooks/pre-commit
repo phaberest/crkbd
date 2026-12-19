@@ -1,0 +1,21 @@
+#!/bin/sh
+# Block a commit that changes the keys or combos in keymap.c without
+# touching keymap_drawer.yaml, the hand-kept source of the svg and pdf.
+dir=keyboards/holykeebs/corne/keymaps/phaberest
+
+# keymaps[] array, combo key lists and the combo table, without comments
+# and spacing, so reformatting or comment edits pass
+keys() {
+    git show "$1:$dir/keymap.c" 2>/dev/null | awk '
+        /PROGMEM keymaps\[\]/, /^};/ { print; next }
+        /key_combos\[\] = \{/, /^};/ { print; next }
+        /PROGMEM combo_/' | sed 's|//.*||' | tr -d ' \t' | grep -v '^$'
+}
+
+git diff --cached --quiet -- "$dir/keymap.c" && exit 0
+git diff --cached --quiet -- "$dir/keymap_drawer.yaml" || exit 0
+[ "$(keys HEAD)" = "$(keys '')" ] && exit 0
+
+echo "keymap.c changes keys or combos but $dir/keymap_drawer.yaml is not staged." >&2
+echo "Update the yaml (the action redraws svg and pdf), or skip with --no-verify." >&2
+exit 1

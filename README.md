@@ -226,6 +226,8 @@ keyboards/holykeebs/corne/keymaps/phaberest/
 `keymap.svg` and `keymaps_corne.pdf` are generated from `keymap_drawer.yaml`
 (edited by hand, it does not read `keymap.c`): a GitHub Action redraws and
 commits them on push, `.github/scripts/draw-keymap.sh` does it locally (Docker).
+`git config core.hooksPath .githooks` enables a pre-commit check that blocks
+key or combo changes in `keymap.c` committed without the yaml.
 
 ---
 
