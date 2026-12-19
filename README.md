@@ -156,7 +156,8 @@ The keyboard features comprehensive combos that adapt to your current layout (QW
 ### Utility Combos
 | Combo | Keys | Action |
 |-------|------|--------|
-| Word Delete | 4+5 on the numbers layer, QWERTY only | Alt+Backspace |
+| Word Delete | 4+5 on the numbers layer | Alt+Backspace |
+| Forward Delete | 5+6 on the numbers layer | Delete |
 
 ## 🚀 Special Features
 
