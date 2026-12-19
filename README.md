@@ -177,8 +177,9 @@ The most unique feature - use binary combinations on the left home row:
 
 ### Gaming Mode
 - **Gaming Layer**: WASD and game keys on the left, numpad and clicks on the right
-- **Chat Mode**: Seamlessly switch to typing mode during games, Enter takes
-  you back to the gaming layer
+- **Chat Mode**: switches to the base layer so you can type; open the game's
+  chat yourself (e.g. `T`). A tap of Enter sends you back to gaming, but Esc
+  doesn't, so press Enter after cancelling
 - **Exit Key**: Easy return to normal layout
 
 ### Mouse Layer
