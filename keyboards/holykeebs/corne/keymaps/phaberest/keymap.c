@@ -347,6 +347,9 @@ enum combo_indices {
 
 // Conditional combo triggering based on current layout
 bool combo_should_trigger(uint16_t combo_index, combo_t *combo, uint16_t keycode, keyrecord_t *record) {
+    // Number keys are the same on both layouts
+    if (combo_index == COMBO_WORD_DEL) return true;
+
     bool is_colemak = (get_highest_layer(default_layer_state) == _COLEMAK);
 
     if (is_colemak) {
