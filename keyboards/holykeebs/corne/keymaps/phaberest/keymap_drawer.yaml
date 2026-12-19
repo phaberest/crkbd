@@ -16,22 +16,23 @@ layers:
     - [Alt, {h: NAV, t: Tab}, {h: NUM, t: Space}, {h: Shift, t: Enter}, Gui, Ctrl]
 
   NAV:
-    - [null, null, "Vol-", Mute, "Vol+", "Bri+", PrScr, ScrLk, Pause, null, null, null]
-    - [null, null, Prev, Play, Next, "Bri-", "Alt←", Left, Down, Up, Right, "Alt→"]
-    - [null, null, null, Copy, Paste, null, Ins, Home, PgDn, PgUp, End, null]
-    - [null, {type: held}, null, null, null, null]
+    # &t: KC_TRNS, falls through to the layer below; null: KC_NO
+    - [&t {t: ▽, type: trans}, null, "Vol-", Mute, "Vol+", "Bri+", PrScr, ScrLk, Pause, null, null, *t]
+    - [*t, null, Prev, Play, Next, "Bri-", "Alt←", Left, Down, Up, Right, "Alt→"]
+    - [*t, null, null, Copy, Paste, null, Ins, Home, PgDn, PgUp, End, *t]
+    - [*t, {type: held}, *t, *t, *t, *t]
 
   NUM:
-    - [null, '%', '^', '€', '$', '=>', '-', '7', '8', '9', '=', null]
-    - [null, null, null, null, null, null, '+', '4', '5', '6', '*', null]
-    - [null, null, null, null, null, null, '0', '1', '2', '3', '/', null]
-    - [null, null, {type: held}, {h: FUN, t: Enter}, null, null]
+    - [*t, '%', '^', '€', '$', '=>', '-', '7', '8', '9', '=', *t]
+    - [*t, null, null, null, null, null, '+', '4', '5', '6', '*', null]
+    - [*t, null, null, null, null, null, '0', '1', '2', '3', '/', *t]
+    - [*t, *t, {type: held}, {h: FUN, t: Enter}, *t, *t]
 
   FUN:
-    - [null, null, null, null, null, null, null, "Capture Desktop", null, null, null, "Toggle Layout"]
-    - [null, "F1 bit", "F2 bit", "F4 bit", "F8 bit", "F16 bit", null, "Capture Area", null, null, null, null]
-    - [null, null, null, null, null, null, null, "Record Screen", null, null, null, "Gaming"]
-    - [null, null, {type: held}, {type: held}, null, null]
+    - [*t, null, null, null, null, null, null, "Capture Desktop", null, null, null, "Toggle Layout"]
+    - [*t, "F1 bit", "F2 bit", "F4 bit", "F8 bit", "F16 bit", null, "Capture Area", null, null, null, null]
+    - [*t, null, null, null, null, null, null, "Record Screen", null, null, null, "Gaming"]
+    - [*t, *t, {type: held}, {type: held}, *t, *t]
 
   GAMING:
     - [Tab, Q, W, E, R, T, Y, U, I, O, P, Bksp]
@@ -43,7 +44,7 @@ layers:
     - ["HK Save", null, null, null, "Ms Snipe", "Ms Scroll", null, null, null, null, null, null]
     - [{type: held}, null, null, null, null, null, null, "Ms ←", "Ms ↓", "Ms ↑", "Ms →", null]
     - ["Reset KB", null, null, null, null, null, null, "Wh →", "Wh ↓", "Wh ↑", "Wh ←", null]
-    - [null, null, null, "Btn1", "Btn3", "Btn2"]
+    - [*t, *t, *t, "Btn1", "Btn3", "Btn2"]
 
 combos:
   # Parentheses
