@@ -59,8 +59,6 @@ enum custom_keycodes {
     SYM_CARET,    // ^
     SYM_DOLLAR,   // $
     TOGGLE_GAMING,   // Toggle gaming layer on
-    EXIT_GAMING,     // Exit gaming layer
-    CHAT_MODE,       // Temporary chat mode in gaming
     // OS-aware copy/paste
     OS_COPY,  // OS-aware copy
     OS_PASTE, // OS-aware paste
@@ -69,6 +67,11 @@ enum custom_keycodes {
     CAP_DESK, // Cmd+Ctrl+Shift+3 - Capture desktop
     REC_SCRN,   // Cmd+Shift+5 - Record screen
 };
+
+// Hold-only so a graze while gaming does nothing: as layer-taps they fire
+// once held past TAPPING_TERM, and the tap keycode is never sent.
+#define EXIT_GAMING LT(0, KC_F23)
+#define CHAT_MODE   LT(0, KC_F24)
 
 // QMK Native Combo Definitions
 // Define combo key sequences for QWERTY layout
@@ -647,13 +650,13 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             }
             return false;
         case EXIT_GAMING:
-            if (record->event.pressed) {
+            if (record->event.pressed && !record->tap.count) {
                 layer_off(_GAME);  // Turn off gaming layer
                 chat_mode_active = false;  // Reset chat mode when exiting gaming
             }
             return false;
         case CHAT_MODE:
-            if (record->event.pressed) {
+            if (record->event.pressed && !record->tap.count) {
                 chat_mode_active = true;
                 // Turn off gaming layer and switch to base layer
                 layer_off(_GAME);

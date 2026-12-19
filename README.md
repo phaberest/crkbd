@@ -100,7 +100,8 @@ so a fast roll never sends Enter by mistake.
 
 ### Layer 5: Gaming
 - Left hand: WASD shifted one column in, hotbar 1-3, F1-F4, Esc, Tab and modifiers
-- Right hand: numpad, mouse clicks on the thumbs, chat and exit on the outer column
+- Right hand: numpad, mouse clicks on the thumbs, chat and exit on the outer column,
+  both hold-only so a graze does nothing
 - No combos while it is on
 
 ### Layer 6: Mouse (hold ESC)
@@ -178,10 +179,10 @@ The most unique feature - use binary combinations on the left home row:
 
 ### Gaming Mode
 - **Gaming Layer**: WASD and game keys on the left, numpad and clicks on the right
-- **Chat Mode**: switches to the base layer so you can type; open the game's
+- **Chat Mode** (hold): switches to the base layer so you can type; open the game's
   chat yourself (e.g. `T`). A tap of Enter sends you back to gaming, but Esc
   doesn't, so press Enter after cancelling
-- **Exit Key**: Easy return to normal layout
+- **Exit Key** (hold): Easy return to normal layout
 
 ### Mouse Layer
 - Hold ESC (left home row) for mouse movement, scroll wheel and buttons

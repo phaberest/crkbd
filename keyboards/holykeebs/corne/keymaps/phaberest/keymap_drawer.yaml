@@ -35,8 +35,8 @@ layers:
     - [*t, *t, {type: held}, {type: held}, *t, *t]
 
   GAMING:
-    - [Tab, Q, E, W, F, '1', NumLk, '7', '8', '9', '%', "Exit Gaming"]
-    - [Esc, L, A, S, D, '2', null, '4', '5', '6', *t, "Chat"]
+    - [Tab, Q, E, W, F, '1', NumLk, '7', '8', '9', '%', {h: "Exit Gaming"}]
+    - [Esc, L, A, S, D, '2', null, '4', '5', '6', *t, {h: "Chat"}]
     - [Ctrl, F1, F2, F3, F4, '3', '0', '1', '2', '3', '.', Enter]
     - [Alt, Shift, Space, LClk, RClk, MClk]
 
